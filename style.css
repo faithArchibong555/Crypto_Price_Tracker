@@ -1,0 +1,81 @@
+:root {
+    --bg: #0b0c10;
+    --panel: #11141a;
+    --text: #e6edf3;
+    --muted: #99a1aa;
+    --accent: #6aa9ff;
+    --green: #21c07a;
+    --red: #ff5468;
+    --border: #222630;
+}
+
+* { box-sizing: border-box;}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    background: radial-gradient(60rem 60rem at 10% -10%, #1a1f2b 0%, var(--bg) 60%);
+    color: var(--text);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h1 { margin: 0.2rem 0; font-size: 1.8rem; }
+.muted { color: var(--muted); font-size: 0.95rem; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 1rem 0;}
+.control { display: flex; flex-direction: column; gap: 0.25rem; }
+select, .btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.6rem;
+}
+.btn { cursor: pointer; }
+
+.coin-picker {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 0.8rem;
+    border-radius: 0.8rem;
+}
+
+.coin-pill {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    background: #0f1319;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 0.8rem; }
+
+table { width: 100%; border-collapse: collapse; min-width: 520px; }
+thead th { text-align: left; font-weight: 600; color: var(--muted); padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); }
+tbody td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: none; }
+
+
+.badge {
+display: inline-block; padding: 0.25rem 0.5rem; border-radius: 0.5rem; font-weight: 600; font-size: 0.85rem;
+}
+.badge.up { background: color-mix(in oklab, var(--green) 20%, transparent); color: var(--green); border: 1px solid color-mix(in oklab, var(--green) 40%, transparent); }
+.badge.down { background: color-mix(in oklab, var(--red) 20%, transparent); color: var(--red); border: 1px solid color-mix(in oklab, var(--red) 40%, transparent); }
+
+
+.status { margin: 1rem 0; min-height: 1.5rem; color: var(--muted); }
+.loading { color: var(--accent); }
+.error { color: var(--red); }
+
+
+@media (max-width: 520px) {
+h1 { font-size: 1.4rem; }
+}

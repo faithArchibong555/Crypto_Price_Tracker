@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Price Tracker</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <header class="container">
+        <h1> Crypto Price Tracker</h1>
+        <p class="muted">Live prices using CoinGecko API</p>
+
+        <div class="controls">
+            <div class="control">
+                <label for="currency">Currency</label>
+                <select id="currency">
+                    <option value="usd" selected>USD ($)</option>
+                    <option value="ngn">NGN (₦)</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="interval">Auto-Refresh</label>
+                <select id="interval">
+                    <option value="15000">Every 15s</option>
+                    <option value="30000" selected>Every 30s</option>
+                    <option value="60000">Every 60s</option>
+                    <option value="0">Off</option>
+                </select>
+            </div>
+
+            <button id="refreshBtn" class="btn">Manual Refresh</button>
+        </div>
+
+        <div class="coin-picker" id="coinPicker">
+            <!-- Checkboxes inserted by JS -->
+        </div>
+
+        <p class="muted" id="updatedAt">Last updated: -</p>
+    </header>
+
+    <main class="container">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Coin</th>
+                        <th>Price</th>
+                        <th>24h Change</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Rows inserted by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="status" class="status"></div>
+    </main>
+
+    <script src="app.js" type="module"></script>
+    
+</body>
+</html>
